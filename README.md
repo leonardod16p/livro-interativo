@@ -1,6 +1,6 @@
-O projeto ainda não está completo 
+> O projeto ainda não está completo 
 
-No momento, estou reformulando o projeto para estende-lo conceitualmente em alguns sentidos. De forma geral, transportarei o livro para um jogo.
+> No momento, estou reformulando o projeto para estende-lo conceitualmente em alguns sentidos. De forma geral, transportarei o livro para um jogo. Alguns trechos com texto foram inseridos automaticamente como prova de conceito para verificar o funcionamento e a adequação geral da ideia do projeto. Esses serão substituídos pelo conteúdo verdadeiro.
 
 
 ## Acesse o livro pela página inicial (com animação)

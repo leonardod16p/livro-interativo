@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef } from 'react'
  * Áudio do jogo.
  * - O "chime" de missão e o som de passo são sintetizados via Web Audio
  *   API, então funcionam imediatamente, sem precisar de nenhum arquivo.
- * - O vento também é 100% sintetizado (ruído branco filtrado, com um LFO
- *   fazendo a intensidade variar em rajadas) — sem depender de arquivo.
+ * - O vento também é 100% sintetizado (ruído branco filtrado, com dois
+ *   LFOs fazendo o TOM e o VOLUME variarem juntos em rajadas) — sem
+ *   depender de arquivo.
  * - A música ambiente de fundo é opcional: se você colocar um arquivo em
  *   public/sounds/ambiente.mp3 ele toca baixinho por cima do vento. Se o
  *   arquivo não existir, falha em silêncio (não quebra o jogo).
@@ -15,6 +16,7 @@ export function useGameAudio() {
   const ambientRef = useRef(null)
   const windRef = useRef(null)
   const lastStepAt = useRef(0)
+  const unlockedRef = useRef(false)
 
   const getCtx = useCallback(() => {
     if (!ctxRef.current) {
@@ -24,12 +26,36 @@ export function useGameAudio() {
     return ctxRef.current
   }, [])
 
+  // Alguns navegadores só liberam áudio depois de um gesto "significativo"
+  // do usuário (clique/toque), e às vezes o primeiro resume() falha
+  // silenciosamente. Isso reforça o desbloqueio em qualquer clique/tecla
+  // subsequente, até confirmar que o contexto está mesmo rodando.
+  const unlock = useCallback(() => {
+    try {
+      const ctx = getCtx()
+      if (ctx.state !== 'running') ctx.resume()
+      if (ctx.state === 'running') unlockedRef.current = true
+    } catch (e) {
+      /* ignora */
+    }
+  }, [getCtx])
+
+  useEffect(() => {
+    const handler = () => unlock()
+    window.addEventListener('pointerdown', handler)
+    window.addEventListener('keydown', handler)
+    return () => {
+      window.removeEventListener('pointerdown', handler)
+      window.removeEventListener('keydown', handler)
+    }
+  }, [unlock])
+
   // toca um acorde curto e suave — usado ao entrar em um mundo/missão
   const playChime = useCallback(
     (baseFreq = 440) => {
       try {
         const ctx = getCtx()
-        if (ctx.state === 'suspended') ctx.resume()
+        unlock()
         const now = ctx.currentTime
         const notes = [baseFreq, baseFreq * 1.25, baseFreq * 1.5]
 
@@ -39,7 +65,7 @@ export function useGameAudio() {
           osc.type = 'sine'
           osc.frequency.value = freq
           gain.gain.setValueAtTime(0, now)
-          gain.gain.linearRampToValueAtTime(0.06, now + 0.05 + i * 0.05)
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.05 + i * 0.05)
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4 + i * 0.05)
           osc.connect(gain)
           gain.connect(ctx.destination)
@@ -50,7 +76,7 @@ export function useGameAudio() {
         // Web Audio pode falhar antes de uma interação do usuário — tudo bem, ignoramos.
       }
     },
-    [getCtx]
+    [getCtx, unlock]
   )
 
   // buffer de ruído branco de 2s, reaproveitado tanto pro vento quanto pros passos
@@ -66,13 +92,14 @@ export function useGameAudio() {
     return ctx._noiseBuffer
   }, [getCtx])
 
-  // vento contínuo: ruído filtrado (passa-baixa) com um LFO fazendo a
-  // frequência de corte variar devagar, imitando rajadas de vento
+  // vento contínuo: ruído filtrado (passa-baixa) com um LFO variando o TOM
+  // e outro variando o VOLUME em conjunto — fica bem mais audível como
+  // "rajada" do que só mudar o brilho do som.
   const startWind = useCallback(() => {
     try {
       if (windRef.current) return
       const ctx = getCtx()
-      if (ctx.state === 'suspended') ctx.resume()
+      unlock()
 
       const source = ctx.createBufferSource()
       source.buffer = getNoiseBuffer()
@@ -80,77 +107,110 @@ export function useGameAudio() {
 
       const filter = ctx.createBiquadFilter()
       filter.type = 'lowpass'
-      filter.frequency.value = 500
-      filter.Q.value = 0.7
+      filter.frequency.value = 700
+      filter.Q.value = 0.6
 
+      // volume base bem mais alto que antes (0.05 -> 0.16), e um LFO some a
+      // isso pra ele "respirar" junto com o brilho do filtro
       const gain = ctx.createGain()
-      gain.gain.value = 0.05
+      gain.gain.value = 0.16
 
-      // LFO lento modulando o filtro -> sensação de rajada
-      const lfo = ctx.createOscillator()
-      lfo.frequency.value = 0.07
-      const lfoGain = ctx.createGain()
-      lfoGain.gain.value = 260
-      lfo.connect(lfoGain)
-      lfoGain.connect(filter.frequency)
-      lfo.start()
+      const gustGain = ctx.createGain()
+      gustGain.gain.value = 0.11
+
+      const gustLfo = ctx.createOscillator()
+      gustLfo.frequency.value = 0.1
+      gustLfo.connect(gustGain)
+      gustGain.connect(gain.gain)
+
+      const toneLfo = ctx.createOscillator()
+      toneLfo.frequency.value = 0.08
+      const toneLfoGain = ctx.createGain()
+      toneLfoGain.gain.value = 380
+      toneLfo.connect(toneLfoGain)
+      toneLfoGain.connect(filter.frequency)
+
+      gustLfo.start()
+      toneLfo.start()
 
       source.connect(filter)
       filter.connect(gain)
       gain.connect(ctx.destination)
       source.start()
 
-      windRef.current = { source, filter, gain, lfo }
+      windRef.current = { source, filter, gain, gustLfo, toneLfo }
     } catch (e) {
       // ignora — Web Audio pode falhar antes de interação do usuário
     }
-  }, [getCtx, getNoiseBuffer])
+  }, [getCtx, getNoiseBuffer, unlock])
 
   const stopWind = useCallback(() => {
     const w = windRef.current
     if (!w) return
     try {
       w.source.stop()
-      w.lfo.stop()
+      w.gustLfo.stop()
+      w.toneLfo.stop()
     } catch (e) {
       /* já parado */
     }
     windRef.current = null
   }, [])
 
-  // som curto e abafado de passo — usado enquanto a raposa anda
+  // som de passo: ruído curto filtrado (a "pisada") + um leve toque grave
+  // (o "peso" do passo) — mais audível e perceptível que um clique seco
   const playStep = useCallback(() => {
     try {
       const ctx = getCtx()
+      unlock()
       const now = ctx.currentTime
       if (now - lastStepAt.current < 0.18) return // evita disparos demais no mesmo frame
       lastStepAt.current = now
 
-      const source = ctx.createBufferSource()
-      source.buffer = getNoiseBuffer()
-      source.playbackRate.value = 0.8 + Math.random() * 0.4
+      // camada 1: ruído filtrado (som de pisada/folhas secas)
+      const noise = ctx.createBufferSource()
+      noise.buffer = getNoiseBuffer()
+      noise.playbackRate.value = 0.8 + Math.random() * 0.4
 
-      const filter = ctx.createBiquadFilter()
-      filter.type = 'bandpass'
-      filter.frequency.value = 260 + Math.random() * 120
-      filter.Q.value = 1.2
+      const noiseFilter = ctx.createBiquadFilter()
+      noiseFilter.type = 'bandpass'
+      noiseFilter.frequency.value = 300 + Math.random() * 150
+      noiseFilter.Q.value = 1
 
-      const gain = ctx.createGain()
-      gain.gain.setValueAtTime(0.0001, now)
-      gain.gain.linearRampToValueAtTime(0.09, now + 0.01)
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09)
+      const noiseGain = ctx.createGain()
+      noiseGain.gain.setValueAtTime(0.0001, now)
+      noiseGain.gain.linearRampToValueAtTime(0.22, now + 0.008)
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14)
 
-      source.connect(filter)
-      filter.connect(gain)
-      gain.connect(ctx.destination)
-      source.start(now)
-      source.stop(now + 0.1)
+      noise.connect(noiseFilter)
+      noiseFilter.connect(noiseGain)
+      noiseGain.connect(ctx.destination)
+      noise.start(now)
+      noise.stop(now + 0.15)
+
+      // camada 2: um "thump" grave curto — dá peso ao passo, perceptível
+      // até em caixinhas de som pequenas
+      const thump = ctx.createOscillator()
+      thump.type = 'sine'
+      thump.frequency.setValueAtTime(120, now)
+      thump.frequency.exponentialRampToValueAtTime(55, now + 0.09)
+
+      const thumpGain = ctx.createGain()
+      thumpGain.gain.setValueAtTime(0.0001, now)
+      thumpGain.gain.linearRampToValueAtTime(0.18, now + 0.008)
+      thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11)
+
+      thump.connect(thumpGain)
+      thumpGain.connect(ctx.destination)
+      thump.start(now)
+      thump.stop(now + 0.12)
     } catch (e) {
       // ignora
     }
-  }, [getCtx, getNoiseBuffer])
+  }, [getCtx, getNoiseBuffer, unlock])
 
   const startAmbient = useCallback(() => {
+    unlock()
     startWind()
 
     if (ambientRef.current) return
@@ -161,7 +221,7 @@ export function useGameAudio() {
       /* arquivo ausente ou autoplay bloqueado — sem problema, o vento já toca */
     })
     ambientRef.current = audio
-  }, [startWind])
+  }, [startWind, unlock])
 
   useEffect(() => {
     return () => {

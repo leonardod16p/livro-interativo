@@ -3,11 +3,16 @@ import * as THREE from 'three';
 import treeData from '../../data/tree3d.json';
 import { createBarkTexture } from '../../utils/proceduralTextures.js';
 
+// raízes principais mais grossas do que os dados originais (que eram
+// finos demais pra combinar com a raposa andando ao redor delas)
+const WIDTH_MULTIPLIER = 1.7;
+const MIN_RADIUS = 0.09;
+
 function useTubeGeometry(points, radius) {
   return useMemo(() => {
     const vecs = points.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
     const curve = new THREE.CatmullRomCurve3(vecs);
-    return new THREE.TubeGeometry(curve, Math.max(8, vecs.length * 4), Math.max(radius, 0.03), 8, false);
+    return new THREE.TubeGeometry(curve, Math.max(8, vecs.length * 4), Math.max(radius, MIN_RADIUS), 8, false);
   }, [points, radius]);
 }
 
@@ -18,8 +23,8 @@ function useRootTexture() {
   );
 }
 
-function RootTube({ curveData, withering, map, length }) {
-  const geometry = useTubeGeometry(curveData.points, curveData.width / 2);
+function RootTube({ curveData, withering, map, length, radiusScale = 1 }) {
+  const geometry = useTubeGeometry(curveData.points, (curveData.width / 2) * radiusScale);
   const color = withering ? '#6d4c41' : '#ffffff';
 
   useMemo(() => {
@@ -41,8 +46,70 @@ function RootTube({ curveData, withering, map, length }) {
   );
 }
 
+// gerador determinístico simples (mesma semente sempre dá o mesmo resultado)
+function mulberry32(seed) {
+  let a = seed;
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Raízes secundárias: pequenos brotos mais finos saindo das raízes
+// principais, pra dar a sensação de uma raiz mais densa/cheia sem precisar
+// de novos dados 3D — puramente derivado das curvas existentes.
+function buildSecondaryRoots(mainCurves) {
+  const rand = mulberry32(777);
+  const extras = [];
+
+  mainCurves.forEach((curve, ci) => {
+    const pts = curve.points;
+    if (pts.length < 3) return;
+
+    const branchCount = 2; // 2 brotos finos por raiz principal
+    for (let b = 0; b < branchCount; b++) {
+      const startFrac = 0.35 + rand() * 0.4; // começa em algum ponto do meio da raiz
+      const startIdx = Math.min(pts.length - 2, Math.floor(startFrac * pts.length));
+      const start = pts[startIdx];
+      const next = pts[Math.min(pts.length - 1, startIdx + 1)];
+
+      const dirX = next[0] - start[0];
+      const dirY = next[1] - start[1];
+      const dirZ = next[2] - start[2];
+
+      // desvia o broto pra um lado, continuando a descer um pouco mais
+      const sway = (rand() - 0.5) * 1.6;
+      const swayZ = (rand() - 0.5) * 1.2;
+      const branchLen = 1.4 + rand() * 1.6;
+
+      const mid = [
+        start[0] + dirX * 1.5 + sway * 0.6,
+        start[1] + dirY * 1.5 - branchLen * 0.4,
+        start[2] + dirZ * 1.5 + swayZ * 0.6,
+      ];
+      const end = [
+        start[0] + dirX * 2.5 + sway,
+        start[1] + dirY * 2.5 - branchLen,
+        start[2] + dirZ * 2.5 + swayZ,
+      ];
+
+      extras.push({
+        points: [start, mid, end],
+        width: Math.max(0.05, curve.width * 0.35),
+        id: `${ci}-${b}`,
+      });
+    }
+  });
+
+  return extras;
+}
+
 export default function Roots({ withering }) {
   const barkMap = useRootTexture();
+  const secondaryRoots = useMemo(() => buildSecondaryRoots(treeData.rootCurves), []);
 
   return (
     <group>
@@ -50,7 +117,31 @@ export default function Roots({ withering }) {
         // uma textura por tubo (repeat próprio), clonada da base gerada uma única vez
         const map = i === 0 ? barkMap : barkMap.clone();
         const length = curveData.points.length * 0.5;
-        return <RootTube key={i} curveData={curveData} withering={withering} map={map} length={length} />;
+        return (
+          <RootTube
+            key={i}
+            curveData={curveData}
+            withering={withering}
+            map={map}
+            length={length}
+            radiusScale={WIDTH_MULTIPLIER}
+          />
+        );
+      })}
+
+      {secondaryRoots.map((curveData) => {
+        const map = barkMap.clone();
+        const length = curveData.points.length * 0.5;
+        return (
+          <RootTube
+            key={curveData.id}
+            curveData={curveData}
+            withering={withering}
+            map={map}
+            length={length}
+            radiusScale={1}
+          />
+        );
       })}
     </group>
   );

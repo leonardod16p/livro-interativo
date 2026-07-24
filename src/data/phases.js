@@ -15,7 +15,7 @@ export const PHASES = [
   {
     id: 'oqueeh',
     group: 'raiz',
-    t: 0.06,
+    t: 0.04,
     title: 'O que é?',
     subtitle: 'Nomear a coisa',
     color: '#e8a33d',
@@ -46,7 +46,7 @@ export const PHASES = [
   {
     id: 'como',
     group: 'raiz',
-    t: 0.14,
+    t: 0.12,
     title: 'Como?',
     subtitle: 'O caminho até lá',
     color: '#d98a3d',
@@ -82,7 +82,7 @@ export const PHASES = [
   {
     id: 'porque',
     group: 'raiz',
-    t: 0.22,
+    t: 0.19,
     title: 'Por quê?',
     subtitle: 'A razão por trás',
     color: '#c97a3d',

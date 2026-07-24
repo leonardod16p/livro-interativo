@@ -3,8 +3,10 @@ import * as THREE from 'three'
 import { pointOnTreePath, TREE_PATH } from '../utils/treePath'
 
 // densidade de "tábuas" ao longo da trilha — bem mais que o número de
-// voltas pra ficar contínua e parecer uma escada/passarela de verdade
-const SEGMENTS = 320
+// voltas pra ficar contínua e parecer uma escada/passarela de verdade.
+// Como agora é uma espiral única (sem descer-e-voltar), a amostragem é
+// simplesmente uniforme do começo ao fim.
+const SEGMENTS = 340
 
 export function Walkway() {
   const meshRef = useRef()

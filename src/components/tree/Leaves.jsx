@@ -202,16 +202,17 @@ export default function Leaves({ revealedLeafIds, withering }) {
     const targetBase = withering ? 0.8 : 1;
 
     // Rajadas: combina duas ondas lentas de frequências diferentes pra
-    // simular vento que varia de intensidade (calmaria -> rajada -> calmaria)
-    // em vez de um balanço uniforme e repetitivo.
+    // simular vento que varia de intensidade (calmaria -> rajada forte ->
+    // calmaria). Faixa bem mais ampla que antes pra ficar visível de
+    // relance, sem precisar parar pra reparar.
     const gust =
-      0.55 +
-      0.3 * Math.sin(t * 0.12) +
-      0.15 * Math.sin(t * 0.31 + 1.7);
-    const windAmount = (withering ? 0.05 : 0.16) * Math.max(0.2, gust);
-    // leve deslocamento na direção do vento, acompanhando a rajada
-    const driftX = Math.sin(t * 0.09) * 0.05 * gust;
-    const driftZ = Math.cos(t * 0.07 + 0.6) * 0.05 * gust;
+      0.7 +
+      0.55 * Math.sin(t * 0.14) +
+      0.35 * Math.sin(t * 0.37 + 1.7);
+    const windAmount = (withering ? 0.05 : 0.42) * Math.max(0.35, gust);
+    // deslocamento de conjunto na direção do vento — a copa inteira balança
+    const driftX = Math.sin(t * 0.1) * 0.22 * gust;
+    const driftZ = Math.cos(t * 0.08 + 0.6) * 0.22 * gust;
 
     let anyVisible = false;
 

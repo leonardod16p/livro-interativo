@@ -4,6 +4,7 @@ import { Scene } from './components/Scene'
 import { UIOverlay } from './components/UIOverlay'
 import { MissionPanel } from './components/MissionPanel'
 import { StartScreen } from './components/StartScreen'
+import { ForkPrompt } from './components/ForkPrompt'
 import { useGameStore } from './state/useGameStore'
 import { useGameAudio } from './audio/useGameAudio'
 
@@ -26,6 +27,7 @@ export default function App() {
 
       <UIOverlay />
       <MissionPanel />
+      <ForkPrompt />
       <StartScreen onStart={handleStart} />
     </>
   )

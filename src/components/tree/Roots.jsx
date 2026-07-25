@@ -8,6 +8,27 @@ import { createBarkTexture } from '../../utils/proceduralTextures.js';
 const WIDTH_MULTIPLIER = 1.7;
 const MIN_RADIUS = 0.09;
 
+// os dados originais das raízes se espalham muito lateralmente (feitos
+// pra uma vitrine bem mais larga) — encolhemos só no plano x/z (a
+// profundidade continua igual) pra caber num buraco mais compacto e
+// mais fácil de iluminar direito
+const XZ_SPREAD_SCALE = 0.68
+
+function scaleSpread(points) {
+  return points.map(([x, y, z]) => [x * XZ_SPREAD_SCALE, y, z * XZ_SPREAD_SCALE]);
+}
+
+// Duas das seis raízes principais dos dados originais não nascem no
+// tronco — começam soltas no meio do ar (bug dos dados, não do código).
+// Isso "ancora" qualquer raiz cujo primeiro ponto esteja longe do centro
+// do tronco, inserindo um ponto inicial junto à base do tronco.
+function anchorToTrunk(points) {
+  const [x0, y0, z0] = points[0];
+  const distFromTrunk = Math.hypot(x0, y0, z0);
+  if (distFromTrunk < 0.8) return points; // já nasce perto do tronco, não mexe
+  return [[0, 0, 0], ...points];
+}
+
 function useTubeGeometry(points, radius) {
   return useMemo(() => {
     const vecs = points.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
@@ -69,7 +90,7 @@ function buildSecondaryRoots(mainCurves) {
     const pts = curve.points;
     if (pts.length < 3) return;
 
-    const branchCount = 2; // 2 brotos finos por raiz principal
+    const branchCount = 4; // dobrado: 4 brotos finos por raiz principal (era 2)
     for (let b = 0; b < branchCount; b++) {
       const startFrac = 0.35 + rand() * 0.4; // começa em algum ponto do meio da raiz
       const startIdx = Math.min(pts.length - 2, Math.floor(startFrac * pts.length));
@@ -109,11 +130,17 @@ function buildSecondaryRoots(mainCurves) {
 
 export default function Roots({ withering }) {
   const barkMap = useRootTexture();
-  const secondaryRoots = useMemo(() => buildSecondaryRoots(treeData.rootCurves), []);
+
+  // raízes principais com o "vazamento" no ar já corrigido
+  const anchoredCurves = useMemo(
+    () => treeData.rootCurves.map((c) => ({ ...c, points: anchorToTrunk(scaleSpread(c.points)) })),
+    []
+  );
+  const secondaryRoots = useMemo(() => buildSecondaryRoots(anchoredCurves), [anchoredCurves]);
 
   return (
     <group>
-      {treeData.rootCurves.map((curveData, i) => {
+      {anchoredCurves.map((curveData, i) => {
         // uma textura por tubo (repeat próprio), clonada da base gerada uma única vez
         const map = i === 0 ? barkMap : barkMap.clone();
         const length = curveData.points.length * 0.5;

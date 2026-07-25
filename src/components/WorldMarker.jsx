@@ -4,9 +4,12 @@ import { Html } from '@react-three/drei'
 import { pointOnTreePath } from '../utils/treePath'
 import { useGameStore } from '../state/useGameStore'
 
-export function WorldMarker({ phase }) {
+// Marcador genérico (anel + rótulo) usado tanto pras fases do tronco
+// central quanto pras sub-fases das ramificações — quem chama decide a
+// posição (`position`) e os dados (`phase`/`subtitle`).
+export function WorldMarker({ phase, position: positionProp, subtitle }) {
   const ringRef = useRef()
-  const { position } = pointOnTreePath(phase.t, 0)
+  const position = positionProp ?? pointOnTreePath(phase.t, 0).position
   const completed = useGameStore((s) => s.completedMissions.includes(phase.id))
 
   useFrame((_, delta) => {
@@ -16,7 +19,7 @@ export function WorldMarker({ phase }) {
   return (
     <group position={position}>
       <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.42, 0.025, 12, 40]} />
+        <torusGeometry args={[0.35, 0.02, 12, 40]} />
         <meshStandardMaterial
           color={phase.color}
           emissive={phase.color}
@@ -27,7 +30,7 @@ export function WorldMarker({ phase }) {
       <pointLight color={phase.color} intensity={completed ? 0.5 : 1.6} distance={3} />
 
       <Html
-        position={[0, 0.7, 0]}
+        position={[0, 0.6, 0]}
         center
         distanceFactor={10}
         occlude={false}
@@ -43,7 +46,7 @@ export function WorldMarker({ phase }) {
       >
         <div style={{ fontSize: 13, fontWeight: 700 }}>{phase.title}</div>
         <div style={{ fontSize: 9, opacity: 0.75, marginTop: 2 }}>
-          {completed ? 'concluído' : phase.subtitle}
+          {completed ? 'concluído' : subtitle ?? phase.subtitle}
         </div>
       </Html>
     </group>

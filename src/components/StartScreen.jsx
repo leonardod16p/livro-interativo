@@ -1,7 +1,7 @@
 import { useGameStore } from '../state/useGameStore'
 import { PHASES } from '../data/phases'
 
-export function StartScreen({ onStart }) {
+export function StartScreen({ onStart, onOpenCorridor }) {
   const started = useGameStore((s) => s.started)
   const completedMissions = useGameStore((s) => s.completedMissions)
   const pathProgress = useGameStore((s) => s.pathProgress)
@@ -48,6 +48,12 @@ export function StartScreen({ onStart }) {
           </button>
         )}
       </div>
+
+      {onOpenCorridor && (
+        <button className="corridor-teaser" onClick={onOpenCorridor}>
+          📖 Ver aulas (protótipo)
+        </button>
+      )}
     </div>
   )
 }

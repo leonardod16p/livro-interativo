@@ -20,7 +20,7 @@ const MODEL_URL = `${import.meta.env.BASE_URL}models/fox.glb`
 // na mesma proporção pra não parecer gigante colada no tronco.
 const MODEL_SCALE = 0.006
 
-const MODEL_FACING_OFFSET = Math.PI
+const MODEL_FACING_OFFSET = 0
 
 export function Character({ playChime, playStep }) {
   const groupRef = useRef()
@@ -60,6 +60,7 @@ export function Character({ playChime, playStep }) {
     const missionOpen = !!store.activeMission
     const onBranch = store.activeTrack !== 'main'
     let moving = false
+    let movingBackward = false
     let position
     let yaw
 
@@ -85,6 +86,7 @@ export function Character({ playChime, playStep }) {
         } else if (backward) {
           u = u - BRANCH_CLIMB_SPEED * delta
           moving = true
+          movingBackward = true
           if (u < 0) {
             // saiu andando de trás pra fora da ramificação -> volta pro tronco central
             store.exitBranch()
@@ -142,6 +144,7 @@ export function Character({ playChime, playStep }) {
         } else if (backward) {
           t = Math.max(0, t - CLIMB_SPEED * delta)
           moving = true
+          movingBackward = true
         }
         if (left) {
           lateral = clampLateral(lateral - LATERAL_SPEED * delta)
@@ -187,7 +190,13 @@ export function Character({ playChime, playStep }) {
       stepTimer.current = STEP_INTERVAL // primeiro passo toca logo ao começar a andar de novo
     }
 
-    let diff = yaw - currentYaw.current
+    // a raposa sempre encara a direção em que está de fato andando — pra
+    // frente quando sobe, e vira pra encarar pra baixo quando anda de ré
+    // (em vez de ficar sempre olhando "pra cima" e andar de costas ladeira
+    // abaixo)
+    const facingYaw = movingBackward ? yaw + Math.PI : yaw
+
+    let diff = facingYaw - currentYaw.current
     diff = Math.atan2(Math.sin(diff), Math.cos(diff))
     currentYaw.current += diff * Math.min(1, delta * 8)
 

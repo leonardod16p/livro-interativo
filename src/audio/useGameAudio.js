@@ -15,6 +15,7 @@ export function useGameAudio() {
   const ctxRef = useRef(null)
   const ambientRef = useRef(null)
   const windRef = useRef(null)
+  const corridorRef = useRef(null)
   const lastStepAt = useRef(0)
   const unlockedRef = useRef(false)
 
@@ -157,6 +158,73 @@ export function useGameAudio() {
     windRef.current = null
   }, [])
 
+  // ambiente do corredor: um "drone" baixo e discreto (duas ondas quase
+  // na mesma frequência, batendo entre si) — clima de suspense sutil, bem
+  // diferente do vento da árvore, sem virar uma trilha sonora chamativa.
+  const startCorridorAmbient = useCallback(() => {
+    try {
+      if (corridorRef.current) return
+      const ctx = getCtx()
+      unlock()
+      const now = ctx.currentTime
+
+      const gain = ctx.createGain()
+      gain.gain.setValueAtTime(0, now)
+      gain.gain.linearRampToValueAtTime(0.05, now + 2) // entra bem devagar
+
+      const filter = ctx.createBiquadFilter()
+      filter.type = 'lowpass'
+      filter.frequency.value = 220
+
+      const oscA = ctx.createOscillator()
+      oscA.type = 'triangle'
+      oscA.frequency.value = 55
+      const oscB = ctx.createOscillator()
+      oscB.type = 'triangle'
+      oscB.frequency.value = 58.5 // levemente desafinado -> batimento lento, tensão sutil
+
+      // um tremor bem lento no volume, quase imperceptível — só pra não
+      // ficar um zumbido 100% estático
+      const tremoloLfo = ctx.createOscillator()
+      tremoloLfo.frequency.value = 0.06
+      const tremoloGain = ctx.createGain()
+      tremoloGain.gain.value = 0.012
+      tremoloLfo.connect(tremoloGain)
+      tremoloGain.connect(gain.gain)
+
+      oscA.connect(filter)
+      oscB.connect(filter)
+      filter.connect(gain)
+      gain.connect(ctx.destination)
+
+      oscA.start()
+      oscB.start()
+      tremoloLfo.start()
+
+      corridorRef.current = { oscA, oscB, tremoloLfo, gain, filter }
+    } catch (e) {
+      // ignora
+    }
+  }, [getCtx, unlock])
+
+  const stopCorridorAmbient = useCallback(() => {
+    const c = corridorRef.current
+    if (!c) return
+    try {
+      const ctx = getCtx()
+      const now = ctx.currentTime
+      c.gain.gain.cancelScheduledValues(now)
+      c.gain.gain.setValueAtTime(c.gain.gain.value, now)
+      c.gain.gain.linearRampToValueAtTime(0, now + 0.6)
+      c.oscA.stop(now + 0.65)
+      c.oscB.stop(now + 0.65)
+      c.tremoloLfo.stop(now + 0.65)
+    } catch (e) {
+      /* já parado */
+    }
+    corridorRef.current = null
+  }, [getCtx])
+
   // som de passo: ruído curto filtrado (a "pisada") + um leve toque grave
   // (o "peso" do passo) — mais audível e perceptível que um clique seco
   const playStep = useCallback(() => {
@@ -227,8 +295,9 @@ export function useGameAudio() {
     return () => {
       ambientRef.current?.pause()
       stopWind()
+      stopCorridorAmbient()
     }
-  }, [stopWind])
+  }, [stopWind, stopCorridorAmbient])
 
-  return { playChime, startAmbient, playStep }
+  return { playChime, startAmbient, playStep, startCorridorAmbient, stopCorridorAmbient }
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useGameStore } from '../state/useGameStore'
 import { PHASES } from '../data/phases'
 
-export function UIOverlay() {
+export function UIOverlay({ onOpenCorridor }) {
   const pathProgress = useGameStore((s) => s.pathProgress)
   const completedMissions = useGameStore((s) => s.completedMissions)
   const toast = useGameStore((s) => s.toast)
@@ -45,6 +45,11 @@ export function UIOverlay() {
           <div><b>W</b> / <b>↑</b> — subir o tronco</div>
           <div><b>S</b> / <b>↓</b> — descer</div>
           <div><b>A D</b> / <b>← →</b> — andar ao redor da casca</div>
+          {onOpenCorridor && (
+            <button className="corridor-link" style={{ pointerEvents: 'all' }} onClick={onOpenCorridor}>
+              📖 Aulas
+            </button>
+          )}
         </div>
       </div>
 

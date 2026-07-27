@@ -3,12 +3,19 @@ import { Canvas } from '@react-three/fiber'
 import { CorridorScene } from './CorridorScene'
 import { ReadingMode } from './ReadingMode'
 import { SequenceChallenge } from './SequenceChallenge'
-import { corridorTotalLength, pageIndexAt, EXIT_LENGTH } from '../../utils/corridorPath'
+import { MeasurementLab } from './MeasurementLab'
+import { corridorTotalLength, pageIndexAt, EXIT_LENGTH, ENTRY_LENGTH, SEGMENT_LENGTH } from '../../utils/corridorPath'
 import { useGameAudio } from '../../audio/useGameAudio'
 
 export function CorridorApp({ lesson, onExit }) {
   const TOTAL_LENGTH = useMemo(() => corridorTotalLength(lesson.pages.length), [lesson])
   const CHALLENGE_TRIGGER = TOTAL_LENGTH - EXIT_LENGTH * 0.5
+
+  // se essa aula tem uma fase obrigatória de laboratório, calcula em que
+  // distância do corredor ela deve travar o avanço
+  const gateDistance = lesson.simulation
+    ? ENTRY_LENGTH + (lesson.simulation.afterPageIndex + 1) * SEGMENT_LENGTH
+    : null
 
   const { playStep, startCorridorAmbient, stopCorridorAmbient } = useGameAudio()
 
@@ -23,6 +30,13 @@ export function CorridorApp({ lesson, onExit }) {
   const [readingMode, setReadingMode] = useState(false)
   const [showChallenge, setShowChallenge] = useState(false)
   const [challengeDone, setChallengeDone] = useState(false)
+  const [showLab, setShowLab] = useState(false)
+  const [labDone, setLabDone] = useState(!gateDistance)
+
+  const driveDistance = useCallback((d) => {
+    distanceRef.current = d
+    setDistance(d)
+  }, [])
 
   const handleDistanceChange = useCallback(
     (d) => {
@@ -30,15 +44,19 @@ export function CorridorApp({ lesson, onExit }) {
       setDistance(d)
       const idx = pageIndexAt(d)
       setPageIndex((prev) => (prev !== idx ? idx : prev))
-      if (d >= CHALLENGE_TRIGGER && !showChallenge && !challengeDone) {
+
+      if (gateDistance != null && d >= gateDistance && !labDone && !showLab) {
+        setShowLab(true)
+      }
+      if (d >= CHALLENGE_TRIGGER && !showChallenge && !challengeDone && labDone) {
         setShowChallenge(true)
       }
     },
-    [showChallenge, challengeDone]
+    [showChallenge, challengeDone, showLab, labDone, gateDistance]
   )
 
   const clampedPage = Math.min(lesson.pages.length - 1, Math.max(0, pageIndex))
-  const frozen = readingMode || showChallenge
+  const frozen = readingMode || showChallenge || showLab
 
   return (
     <div className="corridor-root">
@@ -51,6 +69,8 @@ export function CorridorApp({ lesson, onExit }) {
             onDistanceChange={handleDistanceChange}
             frozen={frozen}
             playStep={playStep}
+            labVisible={showLab}
+            labOriginDistance={gateDistance}
           />
         </Suspense>
       </Canvas>
@@ -103,12 +123,34 @@ export function CorridorApp({ lesson, onExit }) {
       {readingMode && (
         <ReadingMode
           lesson={lesson}
+          initialPage={clampedPage}
+          gateIndex={lesson.simulation?.afterPageIndex ?? -1}
+          labDone={labDone}
+          onReachGate={() => {
+            setReadingMode(false)
+            setShowLab(true)
+          }}
           onClose={() => setReadingMode(false)}
           onFinish={() => {
             setReadingMode(false)
             setShowChallenge(true)
           }}
         />
+      )}
+
+      {showLab && gateDistance != null && (
+        <div className="challenge-overlay">
+          <MeasurementLab
+            simulation={lesson.simulation}
+            originDistance={gateDistance}
+            onDrive={driveDistance}
+            onComplete={() => {
+              setLabDone(true)
+              setShowLab(false)
+              driveDistance(gateDistance)
+            }}
+          />
+        </div>
       )}
 
       {showChallenge && !challengeDone && (

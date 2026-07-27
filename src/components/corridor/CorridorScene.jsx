@@ -4,8 +4,10 @@ import * as THREE from 'three'
 import { CorridorCharacter } from './CorridorCharacter'
 import { CorridorCameraRig } from './CorridorCameraRig'
 import { CorridorFireflies } from './CorridorFireflies'
+import { LabAxes } from './LabAxes'
 import { Walkway } from '../Walkway'
 import { createBarkTexture } from '../../utils/proceduralTextures'
+import { MathText } from '../../utils/MathText'
 import {
   pointOnCorridor,
   corridorTotalLength,
@@ -87,14 +89,25 @@ function TextPanel({ page, index }) {
       <Html position={[0, boardY, side * 0.05]} center distanceFactor={5.5} occlude={false}>
         <div className="corridor-panel">
           <div className="corridor-panel-title">{page.title}</div>
-          <div className="corridor-panel-body">{page.body}</div>
+          <div className="corridor-panel-body">
+            <MathText text={page.body} />
+          </div>
         </div>
       </Html>
     </group>
   )
 }
 
-export function CorridorScene({ lesson, distance, onDistanceChange, distanceRef, frozen, playStep }) {
+export function CorridorScene({
+  lesson,
+  distance,
+  onDistanceChange,
+  distanceRef,
+  frozen,
+  playStep,
+  labVisible,
+  labOriginDistance,
+}) {
   const totalLength = corridorTotalLength(lesson.pages.length)
   const wallMap = useMemo(() => createBarkTexture({ base: '#8d6a4a', dark: '#4a3320', light: '#a9805c', seed: 88 }), [])
   const floorMap = useMemo(() => createBarkTexture({ base: '#6b4d34', dark: '#3a2818', light: '#8a6547', seed: 15 }), [])
@@ -113,6 +126,7 @@ export function CorridorScene({ lesson, distance, onDistanceChange, distanceRef,
       <Wall side={1} totalLength={totalLength} map={wallMap} />
       <Walkway pathFn={pathFn} segments={140} pathWidth={CORRIDOR_WIDTH - 0.6} color="#5c4530" />
       <CorridorFireflies totalLength={totalLength} />
+      {labOriginDistance != null && <LabAxes originDistance={labOriginDistance} visible={labVisible} />}
 
       {lesson.pages.map((page, i) => (
         <TextPanel key={i} page={page} index={i} />

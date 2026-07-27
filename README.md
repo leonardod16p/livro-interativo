@@ -1,6 +1,6 @@
 > O projeto ainda não está completo 
 
-> No momento, estou reformulando o projeto para estende-lo conceitualmente em alguns sentidos. De forma geral, transportarei o livro para um jogo. Alguns trechos com texto foram inseridos automaticamente como prova de conceito para verificar o funcionamento e a adequação geral da ideia do projeto. Esses serão substituídos pelo conteúdo verdadeiro.
+> No momento, estou reformulando o projeto para estende-lo conceitualmente em alguns sentidos. De forma geral, transportarei o livro para um jogo. Alguns trechos com texto foram inseridos automaticamente como prova de conceito para verificar o funcionamento e a adequação geral da ideia do projeto. Esses serão substituídos pelo conteúdo verdadeiro. O papel que as simulações desempenhavam anteriormente também está sendo reformulado. Ao final deste README, há uma seção que apresenta o progresso dessa adaptação. Tenho utilizado o Claude Sonnet 5 no nível de esforço Medium. Como não possuo a versão paga, o processo de desenvolvimento acaba sendo relativamente demorado.
 
 
 ## Acesse o livro pela página inicial (com animação)
@@ -31,3 +31,9 @@ Eu escrevi muito pouco código. A maioria esmagadora das linhas de código foram
 ## Futuros Projetos
 
 Talvez eu faça um livro focado completamente em matemática pura (análise, algebra linear e/ou álgebra). Na minha visão, intuição parece ser um jargão matemático para uma classe mais geral de ferramentas cognitivas de compreensão. No livro, uma das ferramentas é o uso de "intuição visual/geométrica". A intuição geométrica nada mais é, nesse sentido, que uma ferramenta cognitiva que leva um problema de um contexto qualquer (algébrico, por exemplo) para o contexto geométrico. De maneira mais geral, acredito que o sentido que os matemáticos costumam dar para a intuição precisa ser generalizada para a noção de contexto.  
+
+# Progresso da Adaptação
+
+## Aulas com o esboço da reformulação concluído
+
+- Introdução à Cinemática

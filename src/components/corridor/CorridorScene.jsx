@@ -5,6 +5,7 @@ import { CorridorCharacter } from './CorridorCharacter'
 import { CorridorCameraRig } from './CorridorCameraRig'
 import { CorridorFireflies } from './CorridorFireflies'
 import { LabAxes } from './LabAxes'
+import { EnergyRig } from './EnergyRig'
 import { Walkway } from '../Walkway'
 import { createBarkTexture } from '../../utils/proceduralTextures'
 import { MathText } from '../../utils/MathText'
@@ -106,7 +107,9 @@ export function CorridorScene({
   frozen,
   playStep,
   labVisible,
+  labType,
   labOriginDistance,
+  energyState,
 }) {
   const totalLength = corridorTotalLength(lesson.pages.length)
   const wallMap = useMemo(() => createBarkTexture({ base: '#8d6a4a', dark: '#4a3320', light: '#a9805c', seed: 88 }), [])
@@ -126,14 +129,31 @@ export function CorridorScene({
       <Wall side={1} totalLength={totalLength} map={wallMap} />
       <Walkway pathFn={pathFn} segments={140} pathWidth={CORRIDOR_WIDTH - 0.6} color="#5c4530" />
       <CorridorFireflies totalLength={totalLength} />
-      {labOriginDistance != null && <LabAxes originDistance={labOriginDistance} visible={labVisible} />}
+      {labOriginDistance != null && labType === 'kinematics' && (
+        <LabAxes originDistance={labOriginDistance} visible={labVisible} />
+      )}
+      {labOriginDistance != null && labType === 'energy' && labVisible && (
+        <EnergyRig
+          originDistance={labOriginDistance}
+          phase={energyState?.phase ?? 'idle'}
+          heightM={energyState?.height}
+          depthM={energyState?.depth}
+        />
+      )}
 
       {lesson.pages.map((page, i) => (
         <TextPanel key={i} page={page} index={i} />
       ))}
 
       <CorridorCharacter distance={distance} onDistanceChange={onDistanceChange} frozen={frozen} playStep={playStep} />
-      <CorridorCameraRig distanceRef={distanceRef} />
+      <CorridorCameraRig
+        distanceRef={distanceRef}
+        focusPoint={
+          labType === 'energy' && labVisible && labOriginDistance != null
+            ? pointOnCorridor(labOriginDistance, -1.15).position
+            : null
+        }
+      />
     </>
   )
 }

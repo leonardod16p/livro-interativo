@@ -700,6 +700,28 @@ canvas {
   padding: 24px;
 }
 
+/* ---------- Overlay dos laboratórios — barra lateral, NÃO cobre a cena
+   3D, porque o ponto é justamente dar pra ver o experimento acontecendo ---------- */
+.lab-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 92vw);
+  display: flex;
+  align-items: center;
+  z-index: 50;
+  padding: 24px 20px;
+  background: linear-gradient(to right, rgba(10, 6, 3, 0) 0%, rgba(10, 6, 3, 0.55) 22%, rgba(10, 6, 3, 0.75) 100%);
+  pointer-events: none;
+}
+
+.lab-overlay > * {
+  pointer-events: all;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
 .challenge-card {
   max-width: 560px;
   width: 100%;

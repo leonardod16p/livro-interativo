@@ -51,6 +51,7 @@ export const MECHANICS_LESSON = {
   // fase obrigatória: aparece logo depois da página "Velocidade" (índice 2,
   // 0-indexado) — a raposa não passa daqui sem completar o laboratório
   simulation: {
+    type: 'kinematics',
     afterPageIndex: 2,
     // cinemática de teste usada durante as medições: x(t) = v0*t + 0.5*a*t²
     // -> velocidade média em [0, Δt] = v0 + 0.5*a*Δt, que converge pra v0

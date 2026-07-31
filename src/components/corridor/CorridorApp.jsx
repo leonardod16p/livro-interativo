@@ -4,6 +4,7 @@ import { CorridorScene } from './CorridorScene'
 import { ReadingMode } from './ReadingMode'
 import { SequenceChallenge } from './SequenceChallenge'
 import { MeasurementLab } from './MeasurementLab'
+import { EnergyLab } from './EnergyLab'
 import { corridorTotalLength, pageIndexAt, EXIT_LENGTH, ENTRY_LENGTH, SEGMENT_LENGTH } from '../../utils/corridorPath'
 import { useGameAudio } from '../../audio/useGameAudio'
 
@@ -16,6 +17,7 @@ export function CorridorApp({ lesson, onExit }) {
   const gateDistance = lesson.simulation
     ? ENTRY_LENGTH + (lesson.simulation.afterPageIndex + 1) * SEGMENT_LENGTH
     : null
+  const labType = lesson.simulation?.type ?? null
 
   const { playStep, startCorridorAmbient, stopCorridorAmbient } = useGameAudio()
 
@@ -32,6 +34,11 @@ export function CorridorApp({ lesson, onExit }) {
   const [challengeDone, setChallengeDone] = useState(false)
   const [showLab, setShowLab] = useState(false)
   const [labDone, setLabDone] = useState(!gateDistance)
+
+  // estado do experimento visual do laboratório de energia (tijolo e
+  // estaca) — a UI (EnergyLab, fora do Canvas) e o visual 3D (EnergyRig,
+  // dentro do Canvas) ficam sincronizados através daqui
+  const [energyState, setEnergyState] = useState({ phase: 'idle', height: null, depth: null })
 
   const driveDistance = useCallback((d) => {
     distanceRef.current = d
@@ -70,7 +77,9 @@ export function CorridorApp({ lesson, onExit }) {
             frozen={frozen}
             playStep={playStep}
             labVisible={showLab}
+            labType={labType}
             labOriginDistance={gateDistance}
+            energyState={energyState}
           />
         </Suspense>
       </Canvas>
@@ -138,8 +147,8 @@ export function CorridorApp({ lesson, onExit }) {
         />
       )}
 
-      {showLab && gateDistance != null && (
-        <div className="challenge-overlay">
+      {showLab && gateDistance != null && labType === 'kinematics' && (
+        <div className="lab-overlay">
           <MeasurementLab
             simulation={lesson.simulation}
             originDistance={gateDistance}
@@ -148,6 +157,19 @@ export function CorridorApp({ lesson, onExit }) {
               setLabDone(true)
               setShowLab(false)
               driveDistance(gateDistance)
+            }}
+          />
+        </div>
+      )}
+
+      {showLab && gateDistance != null && labType === 'energy' && (
+        <div className="lab-overlay">
+          <EnergyLab
+            simulation={lesson.simulation}
+            onPhaseChange={(phase, height, depth) => setEnergyState({ phase, height, depth })}
+            onComplete={() => {
+              setLabDone(true)
+              setShowLab(false)
             }}
           />
         </div>

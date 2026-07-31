@@ -1,5 +1,6 @@
 import { CORRIDOR_LESSON } from './corridorLesson'
 import { MECHANICS_LESSON } from './mechanicsLesson'
+import { ENERGY_LESSON } from './energyLesson'
 
 // Catálogo de aulas. Cada uma tem `requires`: uma lista de ids de fases
 // (das mesmas fases/sub-fases da árvore, em data/phases.js e
@@ -19,6 +20,11 @@ export const LESSONS = [
     id: 'cinematica-referencial',
     requires: [],
     lesson: MECHANICS_LESSON,
+  },
+  {
+    id: 'tijolo-e-estaca',
+    requires: [],
+    lesson: ENERGY_LESSON,
   },
   {
     id: 'geometria-no-mundo',

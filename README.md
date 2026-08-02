@@ -37,3 +37,5 @@ Talvez eu faça um livro focado completamente em matemática pura (análise, alg
 ## Aulas com o esboço da reformulação concluído
 
 - Introdução à Cinemática
+- Mecânica
+- Integrais

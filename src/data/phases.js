@@ -2,7 +2,7 @@
 // tronco. As 3 primeiras ficam perto da base (raízes) e são as perguntas
 // fundamentais; as 4 seguintes ficam mais acima, no tronco, e são os
 // blocos de abstração — na MESMA ordem obrigatória do projeto de
-// raízes/tronco original (intuição -> geometria/física -> analogias -> abstração).
+// raízes/tronco original (ferramentas de entendimento -> mundo real -> analogias -> abstração).
 //
 // `t` é a posição (0 a 1) ao longo da trilha real (ver utils/treePath.js).
 // `group` é só pra UI ('raiz' | 'tronco').
@@ -20,25 +20,14 @@ export const PHASES = [
     subtitle: 'Nomear a coisa',
     color: '#e8a33d',
     lesson: {
-      title: 'Nomear antes de resolver',
+      title: '(conteúdo a definir)',
       steps: [
         {
-          type: 'text',
-          title: 'Antes de tudo, o que é isso?',
-          body: 'A primeira pergunta nunca é "como resolver" — é "o que é, de fato, essa coisa". Dar nome exato ao que você está olhando é o que separa uma investigação de um chute no escuro. Se você não consegue descrever o objeto com precisão, ainda não está pronto pra mexer nele.',
-        },
-        {
           type: 'quiz',
-          prompt: 'Qual das opções abaixo é uma definição precisa (e não só uma descrição vaga)?',
-          options: [
-            '"É tipo uma curva estranha que sobe"',
-            '"Um número que representa o quanto uma quantidade muda"',
-            '"Uma coisa meio complicada da matemática"',
-            '"Aquele símbolo que aparece nas fórmulas"',
-          ],
-          correctIndex: 1,
-          explanation:
-            'Uma boa definição diz exatamente o que a coisa É e o que ela FAZ — "representa o quanto uma quantidade muda" cumpre isso. As outras são só impressões, não definições.',
+          prompt: '(pergunta a definir)',
+          options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
+          correctIndex: 0,
+          explanation: '(explicação a definir)',
         },
       ],
     },
@@ -51,30 +40,14 @@ export const PHASES = [
     subtitle: 'O caminho até lá',
     color: '#d98a3d',
     lesson: {
-      title: 'Do nome ao processo',
+      title: '(conteúdo a definir)',
       steps: [
         {
-          type: 'text',
-          title: 'Depois de nomear, vem o caminho',
-          body: 'Saber o nome da coisa não basta — agora é preciso entender por quais passos ela é construída ou calculada. "Como" é a pergunta que transforma uma ideia abstrata em um processo que você consegue repetir, passo a passo, sempre que precisar.',
-        },
-        {
           type: 'quiz',
-          prompt: 'Você quer entender "como" uma receita de bolo funciona. Qual pergunta te ajuda mais?',
-          options: [
-            'De que cor é a forma do bolo?',
-            'Em que ordem os ingredientes são misturados e por quanto tempo assa?',
-            'Quem inventou o bolo?',
-            'Quantas calorias tem uma fatia?',
-          ],
-          correctIndex: 1,
-          explanation:
-            'A pergunta "como" busca o processo: ordem dos passos, o que depende do quê. As outras perguntas são curiosidades válidas, mas não descrevem o processo.',
-        },
-        {
-          type: 'reflection',
-          prompt: 'Pense em algo que você sabe fazer bem. Se tivesse que explicar o "como" pra alguém em 3 passos, quais seriam?',
-          placeholder: 'Escreva livremente aqui...',
+          prompt: '(pergunta a definir)',
+          options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
+          correctIndex: 0,
+          explanation: '(explicação a definir)',
         },
       ],
     },
@@ -87,25 +60,14 @@ export const PHASES = [
     subtitle: 'A razão por trás',
     color: '#c97a3d',
     lesson: {
-      title: 'A raiz da raiz',
+      title: '(conteúdo a definir)',
       steps: [
         {
-          type: 'text',
-          title: 'O que sustenta o "como"',
-          body: 'Todo processo (o "como") existe por um motivo. Perguntar "por quê" é ir atrás da raiz mais funda: por que esse método funciona e não outro? O que aconteceria se essa regra não existisse? É essa pergunta que transforma "decorar um processo" em "entender de verdade".',
-        },
-        {
           type: 'quiz',
-          prompt: 'Por que multiplicamos base × altura pra achar a área de um retângulo?',
-          options: [
-            'Porque um professor decidiu arbitrariamente essa fórmula',
-            'Porque é a forma mais rápida de escrever no quadro',
-            'Porque a área conta quantos quadradinhos unitários cabem dentro, e isso é exatamente base vezes altura',
-            'Não existe uma razão, é só uma convenção',
-          ],
-          correctIndex: 2,
-          explanation:
-            'A fórmula não é arbitrária: se você imaginar o retângulo coberto por quadradinhos de lado 1, o número de linhas é a altura e o número de colunas é a base — multiplicar as duas contagens dá o total de quadradinhos, ou seja, a área.',
+          prompt: '(pergunta a definir)',
+          options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
+          correctIndex: 0,
+          explanation: '(explicação a definir)',
         },
       ],
     },
@@ -116,7 +78,7 @@ export const PHASES = [
     id: 'intuition',
     group: 'tronco',
     t: 0.42,
-    title: 'Intuição',
+    title: 'Ferramentas de Entendimento',
     subtitle: 'Sentir antes de provar',
     color: '#9b7fd4',
     lesson: {
@@ -147,7 +109,7 @@ export const PHASES = [
     id: 'geometry',
     group: 'tronco',
     t: 0.58,
-    title: 'Geometria/Física',
+    title: 'Mundo Real',
     subtitle: 'A forma das coisas',
     color: '#4fc3e0',
     lesson: {

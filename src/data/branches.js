@@ -23,27 +23,17 @@ export const BRANCHES = [
       {
         id: 'fundamentos-1',
         t: 0.15,
-        title: 'O que sustenta tudo',
+        title: 'Lógica',
         color: '#7fd4b8',
         lesson: {
-          title: '[Provisório] Os alicerces',
+          title: '(conteúdo a definir)',
           steps: [
             {
-              type: 'text',
-              title: '[Conteúdo provisório]',
-              body: 'Este é um texto placeholder para a primeira parada de "Fundamentos da Matemática". Substitua por conteúdo definitivo quando o tema estiver mais fechado — a ideia geral é falar sobre os axiomas e definições que sustentam o resto da matemática.',
-            },
-            {
               type: 'quiz',
-              prompt: '[Placeholder] Um axioma é...',
-              options: [
-                'Uma afirmação aceita sem prova, como ponto de partida',
-                'Um teorema muito difícil de provar',
-                'Um erro comum que os matemáticos cometem',
-                'Um tipo de gráfico',
-              ],
+              prompt: '(pergunta a definir)',
+              options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
               correctIndex: 0,
-              explanation: '[Placeholder] Axiomas são o ponto de partida — afirmações aceitas sem demonstração, sobre as quais tudo o mais é construído. Ajuste este texto quando o conteúdo definitivo estiver pronto.',
+              explanation: '(explicação a definir)',
             },
           ],
         },
@@ -51,20 +41,17 @@ export const BRANCHES = [
       {
         id: 'fundamentos-2',
         t: 0.32,
-        title: 'Construindo em cima',
+        title: 'Sistemas Axiomáticos',
         color: '#7fd4b8',
         lesson: {
-          title: '[Provisório] Definições e teoremas',
+          title: '(conteúdo a definir)',
           steps: [
             {
-              type: 'text',
-              title: '[Conteúdo provisório]',
-              body: 'Placeholder: a partir dos axiomas, definições precisas permitem construir teoremas — e cada teorema novo vira ferramenta para o próximo.',
-            },
-            {
-              type: 'reflection',
-              prompt: '[Placeholder] Você consegue pensar em algo que você "sabe fazer" mas nunca parou pra examinar os alicerces por trás?',
-              placeholder: 'Escreva livremente aqui...',
+              type: 'quiz',
+              prompt: '(pergunta a definir)',
+              options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
+              correctIndex: 0,
+              explanation: '(explicação a definir)',
             },
           ],
         },
@@ -72,15 +59,17 @@ export const BRANCHES = [
       {
         id: 'fundamentos-3',
         t: 0.5,
-        title: 'Onde este tronco chega',
+        title: 'Teoria dos Tipos',
         color: '#7fd4b8',
         lesson: {
-          title: '[Provisório] O caminho começa a voltar',
+          title: '(conteúdo a definir)',
           steps: [
             {
-              type: 'text',
-              title: '[Conteúdo provisório]',
-              body: 'Você chegou onde este tronco secundário alcança por enquanto. A escada agora curva e volta subindo até reencontrar o tronco central, um pouco mais acima de onde você entrou — nenhuma fase do tronco principal fica pra trás.',
+              type: 'quiz',
+              prompt: '(pergunta a definir)',
+              options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
+              correctIndex: 0,
+              explanation: '(explicação a definir)',
             },
           ],
         },
@@ -92,33 +81,23 @@ export const BRANCHES = [
     title: 'Filosofia da Matemática',
     subtitle: 'Um tronco à parte',
     color: '#d4a45c',
-    forkT: 0.44, // logo depois da fase de Intuição (0.42)
+    forkT: 0.44, // logo depois da fase de Ferramentas de Entendimento (0.42)
     angleOffset: 0,
     subPhases: [
       {
         id: 'filosofia-1',
         t: 0.15,
-        title: 'Números existem?',
+        title: 'Ontologia',
         color: '#d4a45c',
         lesson: {
-          title: '[Provisório] A pergunta por trás da pergunta',
+          title: '(conteúdo a definir)',
           steps: [
             {
-              type: 'text',
-              title: '[Conteúdo provisório]',
-              body: 'Placeholder: a matemática é descoberta ou inventada? Esse tronco é sobre as perguntas que ficam por trás dos números e das provas — não sobre calcular, mas sobre o que significa calcular.',
-            },
-            {
               type: 'quiz',
-              prompt: '[Placeholder] Qual dessas é uma pergunta filosófica sobre matemática (e não uma pergunta matemática comum)?',
-              options: [
-                'Quanto é 7 × 8?',
-                'Os números existem independente de nós, ou são uma invenção humana?',
-                'Como resolver uma equação de segundo grau?',
-                'Qual a área de um círculo de raio 3?',
-              ],
-              correctIndex: 1,
-              explanation: '[Placeholder] Perguntas sobre a NATUREZA da matemática (existe, é inventada, é universal?) são filosóficas — diferentes de perguntas de cálculo.',
+              prompt: '(pergunta a definir)',
+              options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
+              correctIndex: 0,
+              explanation: '(explicação a definir)',
             },
           ],
         },
@@ -126,20 +105,17 @@ export const BRANCHES = [
       {
         id: 'filosofia-2',
         t: 0.32,
-        title: 'Prova e verdade',
+        title: 'Platonismo, Formalismo e Não-Platonismo',
         color: '#d4a45c',
         lesson: {
-          title: '[Provisório] O que conta como prova',
+          title: '(conteúdo a definir)',
           steps: [
             {
-              type: 'text',
-              title: '[Conteúdo provisório]',
-              body: 'Placeholder: nem toda verdade matemática tem uma prova conhecida — e isso incomodou muita gente boa.',
-            },
-            {
-              type: 'reflection',
-              prompt: '[Placeholder] Você confiaria numa afirmação matemática que "parece certa" mas ninguém provou ainda?',
-              placeholder: 'Escreva livremente aqui...',
+              type: 'quiz',
+              prompt: '(pergunta a definir)',
+              options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
+              correctIndex: 0,
+              explanation: '(explicação a definir)',
             },
           ],
         },
@@ -147,15 +123,17 @@ export const BRANCHES = [
       {
         id: 'filosofia-3',
         t: 0.5,
-        title: 'Onde este tronco chega',
+        title: '??? (tema ainda não definido)',
         color: '#d4a45c',
         lesson: {
-          title: '[Provisório] O caminho começa a voltar',
+          title: '(conteúdo a definir)',
           steps: [
             {
-              type: 'text',
-              title: '[Conteúdo provisório]',
-              body: 'Você chegou onde este tronco secundário alcança por enquanto. A escada agora curva e volta subindo até reencontrar o tronco central, um pouco mais acima de onde você entrou — nenhuma fase do tronco principal fica pra trás.',
+              type: 'quiz',
+              prompt: '(pergunta a definir)',
+              options: ['(opção 1)', '(opção 2)', '(opção 3)', '(opção 4)'],
+              correctIndex: 0,
+              explanation: '(explicação a definir)',
             },
           ],
         },
@@ -167,7 +145,7 @@ export const BRANCHES = [
     title: '(terceiro tronco — tema a definir)',
     subtitle: 'Um tronco à parte',
     color: '#9b93d9',
-    forkT: 0.6, // logo depois da fase de Geometria/Física (0.58)
+    forkT: 0.6, // logo depois da fase de Mundo Real (0.58)
     angleOffset: 0,
     subPhases: [
       {

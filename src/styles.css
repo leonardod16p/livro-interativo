@@ -364,6 +364,16 @@ canvas {
   margin: 0;
 }
 
+.start-slogan {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  color: #e8a33d;
+  max-width: 480px;
+  margin: -6px 0 4px 0;
+  opacity: 0.92;
+}
+
 .start-screen p {
   max-width: 480px;
   color: var(--parchment-dim);

@@ -48,7 +48,7 @@ export const LESSONS = [
   },
   {
     id: 'demonstracoes',
-    requires: ['intuition', 'geometry'], // desbloqueia mais pra frente, depois de Intuição e Geometria/Física
+    requires: ['intuition', 'geometry'], // desbloqueia mais pra frente, depois de Ferramentas de Entendimento e Mundo Real
     title: 'Como Provar Algo',
     color: '#d45c9b',
     lesson: null,

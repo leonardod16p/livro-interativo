@@ -19,12 +19,13 @@ export function StartScreen({ onStart, onOpenCorridor }) {
   return (
     <div className="start-screen">
       <h1>Árvore do Conhecimento</h1>
+      <p className="start-slogan">Um resgate ao que é importante: matemática como forma de pensar</p>
       <p>
         Você vive dentro de uma árvore de verdade — com raízes, tronco e
         copa. Suba pela casca do tronco em espiral respondendo, primeiro,
         às três perguntas fundamentais que nascem perto das raízes
         (O que é? Como? Por quê?) e, depois, aos quatro blocos de
-        abstração do tronco (Intuição, Geometria/Física, Analogias e
+        abstração do tronco (Ferramentas de Entendimento, Mundo Real, Analogias e
         Abstração). A cada fase concluída, novas folhas brotam na copa.
       </p>
       <p style={{ fontSize: '0.85rem', opacity: 0.7 }}>

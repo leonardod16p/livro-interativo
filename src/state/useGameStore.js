@@ -86,6 +86,7 @@ export const useGameStore = create(
       activeMission: null, // id da fase/sub-fase com o painel de lição aberto
       activeStep: 0, // índice do passo atual dentro da lição
       completedMissions: [], // ids das fases/sub-fases já concluídas
+      completedLessons: [], // ids das aulas (corredor/laboratório) já concluídas
       toast: null, // { text, color } — aviso rápido ao entrar numa fase
 
       stepsCompleted: 0, // contador global de passos de lição já concluídos
@@ -144,6 +145,16 @@ export const useGameStore = create(
         set({ activeMission: null })
       },
 
+      // marca uma aula (corredor ou laboratório de leitura) como concluída
+      // — usado pelo painel de progresso no HUD da árvore
+      completeLesson(lessonId) {
+        set((s) =>
+          s.completedLessons.includes(lessonId)
+            ? s
+            : { completedLessons: [...s.completedLessons, lessonId] }
+        )
+      },
+
       // avança um passo dentro da lição atual — TODA vez que um passo é
       // concluído, a copa ganha um novo lote de folhas. Se era o último
       // passo, conclui a fase/sub-fase.
@@ -187,6 +198,7 @@ export const useGameStore = create(
           branchProgress: { ...INITIAL_BRANCH_PROGRESS },
           branchLateral: 0,
           completedMissions: [],
+          completedLessons: [],
           activeMission: null,
           activeStep: 0,
           toast: null,
@@ -210,6 +222,7 @@ export const useGameStore = create(
         lateral: state.lateral,
         branchProgress: state.branchProgress,
         completedMissions: state.completedMissions,
+        completedLessons: state.completedLessons,
         stepsCompleted: state.stepsCompleted,
         revealedLeafIds: state.revealedLeafIds,
       }),

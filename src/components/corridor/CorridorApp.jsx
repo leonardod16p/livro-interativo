@@ -7,6 +7,7 @@ import { MeasurementLab } from './MeasurementLab'
 import { EnergyLab } from './EnergyLab'
 import { corridorTotalLength, pageIndexAt, EXIT_LENGTH, ENTRY_LENGTH, SEGMENT_LENGTH } from '../../utils/corridorPath'
 import { useGameAudio } from '../../audio/useGameAudio'
+import { useGameStore } from '../../state/useGameStore'
 
 export function CorridorApp({ lesson, onExit }) {
   const TOTAL_LENGTH = useMemo(() => corridorTotalLength(lesson.pages.length), [lesson])
@@ -180,7 +181,10 @@ export function CorridorApp({ lesson, onExit }) {
           <SequenceChallenge
             challenge={lesson.challenge}
             color={lesson.color}
-            onComplete={() => setChallengeDone(true)}
+            onComplete={() => {
+              setChallengeDone(true)
+              useGameStore.getState().completeLesson(lesson.id)
+            }}
           />
         </div>
       )}

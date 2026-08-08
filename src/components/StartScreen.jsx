@@ -18,8 +18,8 @@ export function StartScreen({ onStart, onOpenCorridor }) {
 
   return (
     <div className="start-screen">
-      <h1>Árvore do Conhecimento</h1>
-      <p className="start-slogan">Um resgate ao que é importante: matemática como forma de pensar</p>
+      <h1>Um Resgate ao que é Importante</h1>
+      <p className="start-slogan">Matemática como forma de pensar</p>
       <p>
         Você vive dentro de uma árvore de verdade — com raízes, tronco e
         copa. Suba pela casca do tronco em espiral respondendo, primeiro,

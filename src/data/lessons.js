@@ -1,4 +1,3 @@
-import { CORRIDOR_LESSON } from './corridorLesson'
 import { MECHANICS_LESSON } from './mechanicsLesson'
 import { ENERGY_LESSON } from './energyLesson'
 import { INTEGRALS_LESSON } from './integralsLesson'
@@ -8,15 +7,11 @@ import { INTEGRALS_LESSON } from './integralsLesson'
 // data/branches.js) que precisam estar concluídas pra ela desbloquear.
 // `requires: []` = sempre disponível.
 //
-// Por enquanto só a primeira tem conteúdo de verdade (é o protótipo do
-// formato) — as outras são só placeholders pra mostrar como a lógica de
-// grupos de desbloqueio vai funcionar conforme mais aulas forem escritas.
+// Três aulas com conteúdo de verdade por enquanto (Cinemática, Trabalho e
+// Energia, Integrais) — as outras abaixo são só placeholders pra mostrar
+// como a lógica de grupos de desbloqueio vai funcionar conforme mais
+// aulas forem escritas.
 export const LESSONS = [
-  {
-    id: 'padroes-sequencias',
-    requires: [],
-    lesson: CORRIDOR_LESSON,
-  },
   {
     id: 'cinematica-referencial',
     requires: [],

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useGameStore } from '../state/useGameStore'
 import { PHASES } from '../data/phases'
+import { ProgressPanel } from './ProgressPanel'
 
 export function UIOverlay({ onOpenCorridor }) {
   const pathProgress = useGameStore((s) => s.pathProgress)
@@ -30,7 +31,7 @@ export function UIOverlay({ onOpenCorridor }) {
       <div className="hud-top">
         <div>
           <div className="hud-title">
-            Árvore do Conhecimento
+            Um Resgate
             <small>{currentPhase ? currentPhase.title : 'A base do tronco'}</small>
           </div>
           <div className="progress-track">
@@ -50,6 +51,7 @@ export function UIOverlay({ onOpenCorridor }) {
               📖 Aulas
             </button>
           )}
+          <ProgressPanel />
         </div>
       </div>
 

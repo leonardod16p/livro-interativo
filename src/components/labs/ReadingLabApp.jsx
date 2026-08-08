@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react'
 import { MathText } from '../../utils/MathText'
+import { useGameStore } from '../../state/useGameStore'
 
 // Cada widget vira seu próprio chunk — a página só busca o código do
 // widget que está de fato naquela aula, na hora que ela é aberta.
@@ -62,7 +63,14 @@ export function ReadingLabApp({ lesson, onExit }) {
 
         <div className="reading-lab-end">
           <p>Fim dos módulos construídos até aqui. Falta o estudo de caso completo (a gaussiana em coordenadas polares, juntando tudo que veio antes) — entra aqui conforme for construído.</p>
-          <button className="btn btn-primary" style={{ '--accent': lesson.color }} onClick={onExit}>
+          <button
+            className="btn btn-primary"
+            style={{ '--accent': lesson.color }}
+            onClick={() => {
+              useGameStore.getState().completeLesson(lesson.id)
+              onExit()
+            }}
+          >
             Voltar pra árvore
           </button>
         </div>

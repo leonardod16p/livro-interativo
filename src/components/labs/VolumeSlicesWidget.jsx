@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { MathText } from '../../utils/MathText'
+import { ViewportCanvas } from './primitives/ViewportCanvas'
 
 // Sólido de exemplo: um cone, com raio da seção transversal r(h) = R(1-h/H)
 // (área S(h) = π r(h)²) — fácil de comparar com a fórmula fechada do
@@ -60,15 +60,12 @@ export function VolumeSlicesWidget() {
 
   return (
     <div className="volume-widget">
-      <div className="volume-canvas-wrap">
-        <Canvas camera={{ position: [3.4, 2.2, 3.4], fov: 45 }}>
-          <ambientLight intensity={0.7} />
-          <directionalLight position={[4, 5, 3]} intensity={1} />
-          <ConeStack n={n} />
-          <OrbitControls enablePan={false} minDistance={2.5} maxDistance={7} />
-        </Canvas>
-        <div className="volume-canvas-hint">arraste pra girar</div>
-      </div>
+      <ViewportCanvas camera={{ position: [3.4, 2.2, 3.4], fov: 45 }}>
+        <ambientLight intensity={0.7} />
+        <directionalLight position={[4, 5, 3]} intensity={1} />
+        <ConeStack n={n} />
+        <OrbitControls enablePan={false} minDistance={2.5} maxDistance={7} />
+      </ViewportCanvas>
 
       <div className="riemann-controls">
         <label>

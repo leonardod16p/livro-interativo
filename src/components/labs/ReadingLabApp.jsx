@@ -16,12 +16,24 @@ const IteratedIntegralWidget = lazy(() =>
 const PolarStretchWidget = lazy(() =>
   import('./PolarStretchWidget').then((m) => ({ default: m.PolarStretchWidget }))
 )
+const OneFormPiercingWidget = lazy(() =>
+  import('./mtw/OneFormPiercingWidget').then((m) => ({ default: m.OneFormPiercingWidget }))
+)
+const WedgeHoneycombWidget = lazy(() =>
+  import('./mtw/WedgeHoneycombWidget').then((m) => ({ default: m.WedgeHoneycombWidget }))
+)
+const ExteriorDerivativeStokesWidget = lazy(() =>
+  import('./mtw/ExteriorDerivativeStokesWidget').then((m) => ({ default: m.ExteriorDerivativeStokesWidget }))
+)
 
 const WIDGETS = {
   riemann: RiemannSlicesWidget,
   volume: VolumeSlicesWidget,
   iterated: IteratedIntegralWidget,
   polar: PolarStretchWidget,
+  'mtw-oneform': OneFormPiercingWidget,
+  'mtw-wedge': WedgeHoneycombWidget,
+  'mtw-stokes': ExteriorDerivativeStokesWidget,
 }
 
 function WidgetLoading() {
@@ -36,12 +48,21 @@ export function ReadingLabApp({ lesson, onExit }) {
           ← Voltar pra árvore
         </button>
         <div className="reading-lab-heading">
-          <div className="reading-lab-title">{lesson.title}</div>
+          <div className="reading-lab-title">
+            {lesson.title}
+            {lesson.badge && <span className="reading-lab-badge">{lesson.badge}</span>}
+          </div>
           <div className="reading-lab-subtitle">{lesson.subtitle}</div>
         </div>
       </div>
 
       <div className="reading-lab-scroll">
+        {lesson.introBanner && (
+          <div className="reading-lab-banner">
+            <MathText text={lesson.introBanner} />
+          </div>
+        )}
+
         {lesson.sections.map((section, i) => {
           const Widget = section.widget ? WIDGETS[section.widget] : null
           return (
@@ -62,7 +83,10 @@ export function ReadingLabApp({ lesson, onExit }) {
         })}
 
         <div className="reading-lab-end">
-          <p>Fim dos módulos construídos até aqui. Falta o estudo de caso completo (a gaussiana em coordenadas polares, juntando tudo que veio antes) — entra aqui conforme for construído.</p>
+          <p>
+            {lesson.endNote ??
+              'Fim dos módulos construídos até aqui. Falta o estudo de caso completo (a gaussiana em coordenadas polares, juntando tudo que veio antes) — entra aqui conforme for construído.'}
+          </p>
           <button
             className="btn btn-primary"
             style={{ '--accent': lesson.color }}

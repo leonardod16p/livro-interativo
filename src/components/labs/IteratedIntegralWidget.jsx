@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Line } from '@react-three/drei'
 import * as THREE from 'three'
 import { MathText } from '../../utils/MathText'
+import { ViewportCanvas } from './primitives/ViewportCanvas'
 
 const DOMAIN = Math.PI // x, y ∈ [-π, π]
 const Z_MAX = 2 // altura visual do plano de corte
@@ -147,12 +147,9 @@ export function IteratedIntegralWidget() {
 
   return (
     <div className="volume-widget">
-      <div className="volume-canvas-wrap">
-        <Canvas camera={{ position: [5, 3.4, 5], fov: 45 }}>
-          <Scene x0={x0} geometry={geometry} />
-        </Canvas>
-        <div className="volume-canvas-hint">arraste pra girar</div>
-      </div>
+      <ViewportCanvas camera={{ position: [5, 3.4, 5], fov: 45 }}>
+        <Scene x0={x0} geometry={geometry} />
+      </ViewportCanvas>
 
       <div className="riemann-controls">
         <label>

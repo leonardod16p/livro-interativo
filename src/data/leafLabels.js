@@ -1,30 +1,45 @@
 import treeData from './tree3d.json'
 import { PHASES } from './phases'
+import { BRANCHES } from './branches'
+import { LESSONS, lessonDisplayColor, lessonDisplayTitle } from './lessons'
 
-// Achata todos os passos de todas as fases, na MESMA ordem em que
-// useGameStore incrementa stepsCompleted — assim o rótulo #i sempre
-// corresponde exatamente ao passo #i concluído pelo jogador.
-const FLAT_STEPS = PHASES.flatMap((phase) =>
-  phase.lesson.steps.map((step) => ({ phase, step }))
-)
+// Achata todos os passos do tronco central e das ramificações — alinhado com
+// TOTAL_STEPS em useGameStore.js.
+const FLAT_STEPS = [
+  ...PHASES.flatMap((phase) => phase.lesson.steps.map((step) => ({ phase, step }))),
+  ...BRANCHES.flatMap((b) =>
+    b.subPhases.flatMap((sub) => sub.lesson.steps.map((step) => ({ phase: sub, step })))
+  ),
+]
 
-// O projeto de raízes/tronco original tinha 20 posições de rótulo
-// pré-desenhadas e bem distribuídas pela copa (treeData.leafTopics) —
-// reaproveitamos essas posições (curadas à mão).
+// Posições pré-desenhadas na copa (treeData.leafTopics).
 const SLOTS = treeData.leafTopics
 
-// TODO: cada rótulo vai virar um link pra uma aula do catálogo
-// (src/data/lessons.js) — ainda não decidido qual aula vai em qual
-// posição. Por enquanto é só um placeholder genérico, mantendo o mesmo
-// mecanismo de revelação (uma posição a cada passo de lição concluído).
-// Quando as aulas forem definidas, troque `lessonId: null` pelo id real
-// (ver LESSONS em src/data/lessons.js) em cada entrada abaixo.
-export const LEAF_LABELS = FLAT_STEPS.slice(0, SLOTS.length).map((_, i) => ({
-  id: i,
-  stepNumber: i + 1, // 1-indexado, bate com stepsCompleted da store
-  label: '(aula a definir)',
-  tooltip: 'Em breve: link para uma aula',
-  color: '#e8a33d',
-  lessonId: null,
-  position: SLOTS[i].position,
-}))
+// Mapeia os primeiros slots às aulas já existentes no catálogo (incluindo o
+// laboratório extra), mantendo os demais como espaços reservados para aulas
+// futuras conforme o jogador revela a copa.
+export const LEAF_LABELS = SLOTS.slice(0, Math.min(SLOTS.length, FLAT_STEPS.length)).map((slot, i) => {
+  const entry = LESSONS[i]
+  if (entry) {
+    const hasContent = !!entry.lesson
+    return {
+      id: i,
+      stepNumber: i + 1,
+      label: entry.extra ? `Extra · ${lessonDisplayTitle(entry)}` : lessonDisplayTitle(entry),
+      tooltip: hasContent ? `Abrir: ${lessonDisplayTitle(entry)}` : 'Conteúdo em construção',
+      color: lessonDisplayColor(entry),
+      lessonId: hasContent ? entry.id : null,
+      position: slot.position,
+    }
+  }
+
+  return {
+    id: i,
+    stepNumber: i + 1,
+    label: '(aula a definir)',
+    tooltip: 'Em breve: link para uma aula',
+    color: '#e8a33d',
+    lessonId: null,
+    position: slot.position,
+  }
+})

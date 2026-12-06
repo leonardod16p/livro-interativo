@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useGameStore } from '../state/useGameStore'
+import { useGameStore, countCompletedMainPhases } from '../state/useGameStore'
 import { PHASES } from '../data/phases'
 import { ProgressPanel } from './ProgressPanel'
 
@@ -25,6 +25,7 @@ export function UIOverlay({ onOpenCorridor }) {
   }, [toast, clearToast])
 
   const currentPhase = [...PHASES].reverse().find((p) => pathProgress >= p.t)
+  const mainCompleted = countCompletedMainPhases(completedMissions)
 
   return (
     <div className="hud">
@@ -38,7 +39,7 @@ export function UIOverlay({ onOpenCorridor }) {
             <div className="progress-fill" style={{ width: `${pathProgress * 100}%` }} />
           </div>
           <div className="phase-count">
-            {completedMissions.length} de {PHASES.length} fases concluídas
+            {mainCompleted} de {PHASES.length} fases concluídas
           </div>
         </div>
 

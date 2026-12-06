@@ -30,6 +30,10 @@ const INITIAL_BRANCH_PROGRESS = BRANCHES.reduce((acc, b) => {
   return acc
 }, {})
 
+function countCompletedMainPhases(completedMissions) {
+  return PHASES.filter((p) => completedMissions.includes(p.id)).length
+}
+
 // Acha uma "missão" (fase ou sub-fase de ramificação) por id, seja ela do
 // tronco central ou de uma das 3 ramificações — usado pelo painel de
 // lição, que não precisa saber de qual trilha ela veio.
@@ -211,7 +215,7 @@ export const useGameStore = create(
 
       progressPercent() {
         const { completedMissions } = get()
-        return Math.round((completedMissions.length / TOTAL_PHASES) * 100)
+        return Math.round((countCompletedMainPhases(completedMissions) / TOTAL_PHASES) * 100)
       },
     }),
     {
@@ -230,4 +234,4 @@ export const useGameStore = create(
   )
 )
 
-export { TOTAL_PHASES, TOTAL_STEPS, findMissionById }
+export { TOTAL_PHASES, TOTAL_STEPS, findMissionById, countCompletedMainPhases }

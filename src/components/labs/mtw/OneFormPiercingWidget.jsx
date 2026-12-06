@@ -191,8 +191,6 @@ export function OneFormPiercingWidget() {
   const [reversed, setReversed] = useState(false)
   const [stretchS, setStretchS] = useState(1)
   const [probeT, setProbeT] = useState(0.35)
-  const [prediction, setPrediction] = useState(null)
-  const [revealed, setRevealed] = useState(false)
 
   const sample = useMemo(() => {
     const raw = samplePath(pathMode, probeT)
@@ -223,60 +221,6 @@ export function OneFormPiercingWidget() {
 
   return (
     <div className="mtw-widget">
-      <div className="mtw-challenge-box">
-        <div className="mtw-challenge-eyebrow">Micro-desafio: experimente antes da fórmula</div>
-        <p className="mtw-challenge-text">
-          Compare os dois caminhos que ligam <MathText text="$(0,0)$" /> a <MathText text="$(1,1)$" />{' '}
-          pelas bordas do quadrado unitário (<MathText text={'$\\gamma_A$'} /> vai primeiro em{' '}
-          <MathText text="$x$" />; <MathText text={'$\\gamma_B$'} /> vai primeiro em{' '}
-          <MathText text="$y$" />). Em qual caso as duas travessias dão o mesmo total?
-        </p>
-        <div className="mtw-prediction-row">
-          <button
-            type="button"
-            className={prediction === 'always' ? 'active' : ''}
-            onClick={() => {
-              setPrediction('always')
-              setRevealed(true)
-            }}
-          >
-            Sempre dão iguais
-          </button>
-          <button
-            type="button"
-            className={prediction === 'exact-only' ? 'active' : ''}
-            onClick={() => {
-              setPrediction('exact-only')
-              setRevealed(true)
-            }}
-          >
-            Só quando há potencial global (exata)
-          </button>
-          <button
-            type="button"
-            className={prediction === 'never' ? 'active' : ''}
-            onClick={() => {
-              setPrediction('never')
-              setRevealed(true)
-            }}
-          >
-            Nunca coincidem
-          </button>
-        </div>
-        {revealed && (
-          <div className="mtw-prediction-feedback">
-            {prediction === 'exact-only' ? '✓ Isso! ' : 'Quase — '}
-            Para <MathText text="$df = d(x+y)$" />, tanto <MathText text={'$\\gamma_A$'} /> quanto{' '}
-            <MathText text={'$\\gamma_B$'} /> furam a mesma diferença de níveis e somam{' '}
-            <strong>+2</strong> (a volta fechada dá <strong>0</strong>). Já para{' '}
-            <MathText text={'$\\omega = \\frac{1}{2}(-y\\,dx + x\\,dy)$'} />, as pilhas locais giram:{' '}
-            <MathText text={'$\\gamma_A$'} /> dá <strong>+0.5</strong>, <MathText text={'$\\gamma_B$'} />{' '}
-            dá <strong>−0.5</strong>, e fechar a volta <MathText text={'$\\gamma_A - \\gamma_B$'} />{' '}
-            acumula <strong>+1</strong>!
-          </div>
-        )}
-      </div>
-
       <div className="riemann-tabs">
         <button
           type="button"
@@ -437,25 +381,16 @@ export function OneFormPiercingWidget() {
         <div className="riemann-readout">
           <div>
             <MathText
-              text={`Emparelhamento local $\\omega_p(\\dot{\\gamma}) = ${instantPairing.toFixed(2)}$ (lâminas por unidade de $t$)`}
+              text={`$\\omega_p(\\dot{\\gamma}) = ${instantPairing.toFixed(2)}$`}
             />
           </div>
           <div>
             <MathText
-              text={`Integral no percurso: $\\int_{${reversed ? '-\\gamma' : '\\gamma'}} \\omega = ${integralValue.toFixed(3)}$`}
+              text={`$\\int_{${reversed ? '-\\gamma' : '\\gamma'}} \\omega = ${integralValue.toFixed(3)}$`}
             />
             {preset === 'exact' && (
-              <span> ({sheetCountEstimate.toFixed(1)} intervalos de Δf = 0,25)</span>
+              <span> ({sheetCountEstimate.toFixed(1)} × Δf = 0,25)</span>
             )}
-          </div>
-          <div className="mtw-note-line">
-            <MathText
-              text={
-                stretchS === 1
-                  ? 'Sem métrica: estique u = s·x acima para ver dx = du/s e u̇ = s·ẋ manterem a contagem idêntica.'
-                  : `Sob u = ${stretchS.toFixed(2)}x, dx = du/${stretchS.toFixed(2)} e u̇ = ${stretchS.toFixed(2)}ẋ: a integral segue exata em ${integralValue.toFixed(3)}.`
-              }
-            />
           </div>
         </div>
       </div>

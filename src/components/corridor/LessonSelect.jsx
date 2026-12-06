@@ -76,14 +76,10 @@ export function LessonSelect({ onSelect, onBack }) {
         {extraLessons.length > 0 && (
           <div className="lesson-extra-section">
             <div className="lesson-extra-heading">
-              <span>Laboratórios Extras & Experimentos</span>
+              <span>Laboratórios Extras</span>
               <span className="lesson-extra-badge">EXTRA</span>
             </div>
-            <p className="lesson-extra-desc">
-              Simulações experimentais independentes das notas principais do curso — protótipos visuais
-              para testar intuições geométricas.
-            </p>
-            <div className="lesson-grid">
+            <div className="lesson-grid" style={{ marginTop: 12 }}>
               {extraLessons.map((entry) => (
                 <LessonCard
                   key={entry.id}

@@ -309,18 +309,13 @@ export function ExteriorDerivativeStokesWidget() {
         <div className="riemann-readout">
           <div>
             <MathText
-              text={`Soma das ${n * n} células $\\sum \\int_{C_{ij}} d\\omega = ${cellsSumTotal.toFixed(4)}$`}
+              text={`$\\sum_{i,j} \\int_{C_{ij}} d\\omega = ${cellsSumTotal.toFixed(4)}$`}
             />
           </div>
           <div>
             <MathText
-              text={`Integral na borda fixa $\\int_{\\partial S_h} \\omega = ${boundaryTotal.toFixed(4)}$`}
+              text={`$\\int_{\\partial S_h} \\omega = ${boundaryTotal.toFixed(4)}$`}
             />
-          </div>
-          <div className="mtw-note-line">
-            {preset === 'with-z'
-              ? 'Com ω + z dx, a densidade local (1 − ∂ᵥz) muda em cada célula ao estufar Sₕ — mas as arestas internas se cancelam e o total na borda fixa segue idêntico!'
-              : 'Todas as arestas internas aparecem em pares opostos que se anulam; só sobrevive o contorno dourado ∂Sₕ.'}
           </div>
         </div>
       </div>

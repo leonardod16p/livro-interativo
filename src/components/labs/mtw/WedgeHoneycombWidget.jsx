@@ -212,16 +212,15 @@ export function WedgeHoneycombWidget() {
           </div>
           <div>
             <MathText
-              text={`Avaliação ordenada: $(\\alpha \\wedge \\beta)(a,b) = \\alpha(a)\\beta(b) - \\alpha(b)\\beta(a)$`}
+              text={
+                swapped
+                  ? '$(\\beta_\\theta \\wedge \\alpha)(a,b) = \\beta_\\theta(a)\\alpha(b) - \\beta_\\theta(b)\\alpha(a)$'
+                  : '$(\\alpha \\wedge \\beta_\\theta)(a,b) = \\alpha(a)\\beta_\\theta(b) - \\alpha(b)\\beta_\\theta(a)$'
+              }
             />
           </div>
           <div>
-            <MathText text={`Fluxo orientado atravessando $S$: $\\iint_S \\eta \\approx ${flux.toFixed(3)}$`} />
-          </div>
-          <div className="mtw-note-line">
-            {Math.abs(Math.sin(thetaRad)) < 0.08
-              ? 'Em θ = 0° ou 180°, α e β ficam paralelas: os tubos colapsam e α ∧ α = 0!'
-              : 'Trocar α ∧ β ↔ β ∧ α mantém os mesmos tubos no espaço e inverte o sinal da contagem.'}
+            <MathText text={`$\\iint_S \\eta \\approx ${flux.toFixed(3)}$`} />
           </div>
         </div>
       </div>

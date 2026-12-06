@@ -52,7 +52,7 @@ export function ReadingLabApp({ lesson, onExit }) {
             {lesson.title}
             {lesson.badge && <span className="reading-lab-badge">{lesson.badge}</span>}
           </div>
-          <div className="reading-lab-subtitle">{lesson.subtitle}</div>
+          {lesson.subtitle && <div className="reading-lab-subtitle">{lesson.subtitle}</div>}
         </div>
       </div>
 
@@ -68,11 +68,16 @@ export function ReadingLabApp({ lesson, onExit }) {
           return (
             <section key={i} className="reading-lab-section">
               <h2 className="reading-lab-section-title">{section.title}</h2>
-              <p className="reading-lab-section-body">
-                <MathText text={section.body} />
-              </p>
+              {section.body && (
+                <p className="reading-lab-section-body">
+                  <MathText text={section.body} />
+                </p>
+              )}
               {Widget && (
-                <div className="reading-lab-widget-slot">
+                <div
+                  className="reading-lab-widget-slot"
+                  style={section.body ? undefined : { marginTop: 12, borderTop: 'none', paddingTop: 0 }}
+                >
                   <Suspense fallback={<WidgetLoading />}>
                     <Widget />
                   </Suspense>
@@ -83,10 +88,12 @@ export function ReadingLabApp({ lesson, onExit }) {
         })}
 
         <div className="reading-lab-end">
-          <p>
-            {lesson.endNote ??
-              'Fim dos módulos construídos até aqui. Falta o estudo de caso completo (a gaussiana em coordenadas polares, juntando tudo que veio antes) — entra aqui conforme for construído.'}
-          </p>
+          {lesson.endNote !== '' && (
+            <p>
+              {lesson.endNote ??
+                'Fim dos módulos construídos até aqui. Falta o estudo de caso completo (a gaussiana em coordenadas polares, juntando tudo que veio antes) — entra aqui conforme for construído.'}
+            </p>
+          )}
           <button
             className="btn btn-primary"
             style={{ '--accent': lesson.color }}

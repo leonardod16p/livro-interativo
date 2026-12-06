@@ -1,6 +1,7 @@
 import { MECHANICS_LESSON } from './mechanicsLesson'
 import { ENERGY_LESSON } from './energyLesson'
 import { INTEGRALS_LESSON } from './integralsLesson'
+import { DIFFERENTIAL_FORMS_EXTRA_LESSON } from './differentialFormsExtra'
 
 // Catálogo de aulas. Cada uma tem `requires`: uma lista de ids de fases
 // (das mesmas fases/sub-fases da árvore, em data/phases.js e
@@ -48,6 +49,12 @@ export const LESSONS = [
     color: '#d45c9b',
     lesson: null,
   },
+  {
+    id: 'extra-formas-mtw',
+    extra: true,
+    requires: [],
+    lesson: DIFFERENTIAL_FORMS_EXTRA_LESSON,
+  },
 ]
 
 export function isLessonUnlocked(entry, completedMissions) {
@@ -60,4 +67,9 @@ export function lessonDisplayTitle(entry) {
 
 export function lessonDisplayColor(entry) {
   return entry.lesson?.color ?? entry.color ?? '#e8a33d'
+}
+
+export function findLessonEntryBySlug(slug) {
+  if (!slug) return null
+  return LESSONS.find((entry) => entry.id === slug || entry.lesson?.id === slug) ?? null
 }

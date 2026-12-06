@@ -1,4 +1,4 @@
-import { useGameStore } from '../state/useGameStore'
+import { useGameStore, countCompletedMainPhases } from '../state/useGameStore'
 import { PHASES } from '../data/phases'
 
 export function StartScreen({ onStart, onOpenCorridor }) {
@@ -9,6 +9,7 @@ export function StartScreen({ onStart, onOpenCorridor }) {
 
   if (started) return null
 
+  const mainCompleted = countCompletedMainPhases(completedMissions)
   const hasSave = completedMissions.length > 0 || pathProgress > 0.001
 
   const handleRestart = () => {
@@ -34,7 +35,7 @@ export function StartScreen({ onStart, onOpenCorridor }) {
 
       {hasSave && (
         <p className="save-info">
-          Progresso salvo neste navegador: {completedMissions.length} de{' '}
+          Progresso salvo neste navegador: {mainCompleted} de{' '}
           {PHASES.length} fases concluídas.
         </p>
       )}

@@ -12,8 +12,10 @@ export function ProgressPanel() {
   const mainDone = PHASES.filter((p) => completedMissions.includes(p.id)).length
   const subPhases = BRANCHES.flatMap((b) => b.subPhases)
   const subDone = subPhases.filter((s) => completedMissions.includes(s.id)).length
-  const lessonsWithContent = LESSONS.filter((l) => l.lesson)
+  const lessonsWithContent = LESSONS.filter((l) => l.lesson && !l.extra)
   const lessonsDone = lessonsWithContent.filter((l) => completedLessons.includes(l.lesson.id)).length
+  const extraLessons = LESSONS.filter((l) => l.lesson && l.extra)
+  const extrasDone = extraLessons.filter((l) => completedLessons.includes(l.lesson.id)).length
 
   return (
     <div className="progress-panel-wrap">
@@ -70,6 +72,21 @@ export function ProgressPanel() {
               ))}
             </ul>
           </div>
+
+          {extraLessons.length > 0 && (
+            <div className="progress-panel-section">
+              <div className="progress-panel-heading">
+                Laboratórios <span className="progress-extra-tag">extra</span> — {extrasDone}/{extraLessons.length}
+              </div>
+              <ul className="progress-list">
+                {extraLessons.map((l) => (
+                  <li key={l.id} className={completedLessons.includes(l.lesson.id) ? 'done' : ''}>
+                    {completedLessons.includes(l.lesson.id) ? '✓' : '○'} {lessonDisplayTitle(l)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       )}
     </div>
